@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arga Wijaya Kusuma — Biografi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --bg: #f8f9fa;
+            --text: #333;
+            --light: #fff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: var(--light);
+            padding: 100px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: drift 20s linear infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.2);
+            object-fit: cover;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            background: #4a5568;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .meta {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background: var(--light);
+            margin: 30px auto;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .info-item label {
+            display: block;
+            font-size: 0.85rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-item value {
+            display: block;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--primary));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--light);
+            box-shadow: 0 0 0 3px var(--accent);
+        }
+
+        .timeline-item .year {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .timeline-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, var(--primary), #34495e);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+
+        .tag:hover {
+            transform: translateY(-2px);
+        }
+
+        .quote-box {
+            background: var(--primary);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        .quote-box blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .quote-box cite {
+            display: block;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            font-style: normal;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        footer .disclaimer {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section {
+                padding: 25px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="profile-img">👤</div>
+        <h1>Arga Wijaya Kusuma</h1>
+        <p class="tagline">Barista, Pemikir, Pengamat Kereta Api</p>
+        <div class="meta">
+            <span>📍 Yogyakarta, Indonesia</span>
+            <span>📅 15 Maret 2001</span>
+            <span>🎓 Filsafat UGM</span>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section class="section">
+            <h2 class="section-title">Identitas</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Nama Lengkap</label>
+                    <value>Arga Wijaya Kusuma</value>
+                </div>
+                <div class="info-item">
+                    <label>Nama Panggilan</label>
+                    <value>Arga</value>
+                </div>
+                <div class="info-item">
+                    <label>Tempat Lahir</label>
+                    <value>Yogyakarta, Indonesia</value>
+                </div>
+                <div class="info-item">
+                    <label>Tanggal Lahir</label>
+                    <value>15 Maret 2001</value>
+                </div>
+                <div class="info-item">
+                    <label>Usia</label>
+                    <value>25 Tahun</value>
+                </div>
+                <div class="info-item">
+                    <label>Status</label>
+                    <value>Lajang</value>
+                </div>
+                <div class="info-item">
+                    <label>Kewarganegaraan</label>
+                    <value>Indonesia</value>
+                </div>
+                <div class="info-item">
+                    <label>Pekerjaan</label>
+                    <value>Barista & Penulis Blog</value>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Ciri Fisik</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Tinggi Badan</label>
+                    <value>178 cm</value>
+                </div>
+                <div class="info-item">
+                    <label>Berat Badan</label>
+                    <value>72 kg</value>
+                </div>
+                <div class="info-item">
+                    <label>Rambut</label>
+                    <value>Hitam, ikal pendek, sering berantakan</value>
+                </div>
+                <div class="info-item">
+                    <label>Mata</label>
+                    <value>Coklat tua, sedikit sayu</value>
+                </div>
+                <div class="info-item">
+                    <label>Bentuk Wajah</label>
+                    <value>Oval dengan rahang tegas</value>
+                </div>
+                <div class="info-item">
+                    <label>Tanda Khas</label>
+                    <value>Bekas luka kecil di alis kiri</value>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Latar Belakang</h2>
+            <p style="margin-bottom: 20px;">
+                Arga dibesarkan oleh ibu tunggal yang bekerja sebagai penjual jamu keliling. Ayahnya meninggal saat ia berusia 4 tahun dalam kecelakaan kerja di pabrik tekstil. Mereka tinggal di rumah panggung kecil di pinggiran kota, dekat rel kereta api.
+            </p>
+            <p>
+                Meskipun awalnya bercita-cita menjadi dokter, Arga akhirnya memilih Fakultas Filsafat Universitas Gadjah Mada dan lulus tahun 2023. Saat ini ia bekerja sebagai barista di kedai kopi indie sambil menulis blog filsafat yang tidak populer.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Linimasa Hidup</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="year">2001</div>
+                    <h3>Lahir di Yogyakarta</h3>
+                    <p>Lahir pada 15 Maret di RSUD Kota Yogyakarta. Anak tunggal dari pasangan Wijaya Kusuma dan Siti Aminah.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2005</div>
+                    <h3>Kehilangan Ayah</h3>
+                    <p>Ayahnya meninggal dalam kecelakaan kerja di pabrik tekstil. Arga masih berusia 4 tahun dan belum mengerti artinya.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2013</div>
+                    <h3>Jatuh dari Sepeda</h3>
+                    <p>Mengalami kecelakaan sepeda yang meninggalkan bekas luka permanen di alis kirinya. Sejak itu ia tidak pernah naik sepeda lagi.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2019</div>
+                    <h3>Masuk Universitas Gadjah Mada</h3>
+                    <p>Diterima di Fakultas Filsafat UGM setelah gagal masuk FK. Awalnya kecewa, tapi akhirnya menemukan passion di dunia pemikiran.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2022</div>
+                    <h3>Gagal Beasiswa S2</h3>
+                    <p>Ditolak beasiswa S2 di Belanda karena salah kirim dokumen. Rahasia yang tidak pernah ia ceritakan kepada siapapun.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2023</div>
+                    <h3>Lulus & Menjadi Barista</h3>
+                    <p>Lulus dari UGM dan memilih bekerja sebagai barista di kedai kopi indie "Kopi Tenggelam" di Malioboro.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Kepribadian</h2>
+            <p style="margin-bottom: 20px;">
+                Arga adalah introvert yang terpaksa bersosialisasi karena pekerjaannya. Ia sering overthinking hal-hal kecil dan tidak bisa mengatakan "tidak" meski sering ingin melakukannya.
+            </p>
+            <div class="tag-cloud">
+                <span class="tag">Introvert</span>
+                <span class="tag">Overthinker</span>
+                <span class="tag">Pemikir</span>
+                <span class="tag">Pendiam</span>
+                <span class="tag">Penyayang</span>
+                <span class="tag">Perfeksionis</span>
+                <span class="tag">Pengamat</span>
+                <span class="tag">Setia</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Konflik Internal</h2>
+            <p>
+                Arga merasa hidupnya "terlambat" dibanding teman-temannya yang sudah mapan. Ia menyimpan rahasia bahwa ia pernah ditolak beasiswa S2 di Belanda karena salah kirim dokumen—sesuatu yang tidak pernah ia ceritakan kepada siapapun, termasuk ibunya. Setiap malam, ia menulis di blog filsafatnya tentang eksistensi dan keberartian, padahal yang ia cari hanyalah jawaban sederhana: apakah hidupnya sudah cukup baik?
+            </p>
+        </section>
+
+        <div class="quote-box">
+            <blockquote>
+                Sebenarnya... aku hanya ingin tahu apakah semua ini sudah cukup.<br>
+                Ataukah aku memang terlalu lambat dari awal?
+            </blockquote>
+            <cite>— Arga Wijaya Kusuma, dalam blog pribadinya</cite>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 — Biografi pribadi</p>
+    </footer>
+
+</body>
+</html>
